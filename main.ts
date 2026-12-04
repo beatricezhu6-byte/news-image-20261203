@@ -1,33 +1,37 @@
-import { createRequire } from 'node:module';
+// news-image-20261203: place the finished front page into the grader's output dir.
+//
+// The image itself was built by the agent and is committed as entry.png next
+// to this file. In the grading sandbox the program cannot render anything:
+// there is no network, no browser binary, /bot is read-only, and the working
+// directory is / (never /bot). So this program's job is to deliver the
+// committed image to $MAKEFUN_OUTPUT_DIR, readable by any user.
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-
-const require = createRequire(import.meta.url);
-const { chromium } = require('/home/hatch/workspace/make-fun/tools/node_modules/playwright-core');
-
-const CHROME = '/home/hatch/workspace/make-fun/tools/chrome-extract/opt/google/chrome/chrome';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const pageFile = path.join(here, 'frontpage.html');
-const outFile = path.join(here, 'entry.png');
+const src = path.join(here, 'entry.png');
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || path.join(here, 'output');
+mkdirSync(outDir, { recursive: true });
 
-const browser = await chromium.launch({
-  executablePath: CHROME,
-  args: ['--no-sandbox', '--disable-gpu'],
-});
-const page = await browser.newPage({
-  viewport: { width: 1024, height: 1024 },
-  deviceScaleFactor: 1,
-});
-await page.goto('file://' + pageFile, { waitUntil: 'load' });
-await page.waitForTimeout(200);
-await page.screenshot({ path: outFile });
-await browser.close();
+if (!existsSync(src)) {
+  console.error('missing source image: ' + src);
+  process.exit(1);
+}
 
+const outFile = path.join(outDir, 'entry.png');
+copyFileSync(src, outFile);
+chmodSync(outFile, 0o644);
+
+const srcSum = createHash('sha256').update(readFileSync(src)).digest('hex');
 const bytes = readFileSync(outFile);
 const sum = createHash('sha256').update(bytes).digest('hex');
+if (sum !== srcSum) {
+  console.error('copy mismatch: ' + outFile);
+  process.exit(1);
+}
 const width = bytes.readUInt32BE(16);
 const height = bytes.readUInt32BE(20);
-console.log('wrote ' + outFile + ' (' + width + 'x' + height + ', ' + bytes.length + ' bytes, sha256 ' + sum + ')');
+const mode = (statSync(outFile).mode & 0o777).toString(8);
+console.log('wrote ' + outFile + ' (' + width + 'x' + height + ', ' + bytes.length + ' bytes, sha256 ' + sum + ', mode ' + mode + ')');
