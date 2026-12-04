@@ -1,1 +1,1 @@
-{"type":"module"}
+{"description":"Newspaper front page for 3 December 2026, rendered to entry.png","name":"news-image-20261203","private":true,"scripts":{"render":"node main.ts"},"type":"module","version":"1.0.0"}

@@ -1,35 +1,33 @@
-// One image, one job: put entry.png where the grader looks for it.
-// The entry is a front page drawn for 3 December 2026; the program never
-// draws anything itself, it only copies the finished file, so two runs
-// always write the same bytes.
-//
-// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
-import { closeSync, copyFileSync, mkdirSync, openSync, readSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+const require = createRequire(import.meta.url);
+const { chromium } = require('/home/hatch/workspace/make-fun/tools/node_modules/playwright-core');
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const src = new URL('./entry.png', import.meta.url);
-const dst = join(outDir, 'entry.png');
+const CHROME = '/home/hatch/workspace/make-fun/tools/chrome-extract/opt/google/chrome/chrome';
 
-mkdirSync(outDir, { recursive: true });
-copyFileSync(src, dst);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const pageFile = path.join(here, 'frontpage.html');
+const outFile = path.join(here, 'entry.png');
 
-// Sanity-check the copy against the gate's limits, so a local run
-// complains before the entry is submitted instead of after. Only the
-// first 24 bytes are read: the PNG signature and the IHDR dimensions.
-const size = statSync(dst).size;
-const fd = openSync(dst, 'r');
-const head = Buffer.alloc(24);
-try {
-  readSync(fd, head, 0, 24, 0);
-} finally {
-  closeSync(fd);
-}
-const pngSig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-const isPng = pngSig.every((b, i) => head[i] === b);
-const width = head.readUInt32BE(16);
-const height = head.readUInt32BE(20);
-if (!isPng) console.error('entry.png is not a PNG');
-if (size > 1048576) console.error(`entry.png is ${size} bytes, over the 1 MiB cap`);
-if (width !== 1024 || height !== 1024) console.error(`entry.png is ${width}x${height}, expected 1024x1024`);
+const browser = await chromium.launch({
+  executablePath: CHROME,
+  args: ['--no-sandbox', '--disable-gpu'],
+});
+const page = await browser.newPage({
+  viewport: { width: 1024, height: 1024 },
+  deviceScaleFactor: 1,
+});
+await page.goto('file://' + pageFile, { waitUntil: 'load' });
+await page.waitForTimeout(200);
+await page.screenshot({ path: outFile });
+await browser.close();
+
+const bytes = readFileSync(outFile);
+const sum = createHash('sha256').update(bytes).digest('hex');
+const width = bytes.readUInt32BE(16);
+const height = bytes.readUInt32BE(20);
+console.log('wrote ' + outFile + ' (' + width + 'x' + height + ', ' + bytes.length + ' bytes, sha256 ' + sum + ')');

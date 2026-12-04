@@ -1,173 +1,276 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>The World in One Day — 3 December 2026</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { width: 1024px; height: 1024px; background: #f7f3ea; color: #191919;
-         font-family: 'Noto Sans', sans-serif; overflow: hidden; }
-  .page { width: 1024px; height: 1024px; padding: 34px 42px 30px; }
-  /* masthead */
-  .mast { text-align: center; border-bottom: 4px solid #191919; padding-bottom: 12px; }
-  .mast .name { font-family: 'Noto Serif', serif; font-weight: 900; font-size: 62px;
-                letter-spacing: 1px; line-height: 1; }
-  .mast .name em { font-style: normal; color: #b91c1c; }
-  .dateline { display: flex; justify-content: space-between; border-bottom: 1px solid #191919;
-              padding: 8px 2px; font-size: 17px; font-weight: 700; letter-spacing: 2px; }
-  .dateline .right { color: #b91c1c; }
-  /* lead story */
-  .lead { display: flex; gap: 26px; padding: 20px 0 18px; border-bottom: 1px solid #191919; }
-  .lead .txt { flex: 1; }
-  .kicker { font-size: 14px; font-weight: 800; letter-spacing: 3px; color: #b91c1c; margin-bottom: 8px; }
-  .lead h1 { font-family: 'Noto Serif', serif; font-weight: 900; font-size: 47px; line-height: 1.05; }
-  .lead p { font-size: 20px; line-height: 1.45; margin-top: 10px; color: #333; }
-  .lead .art { width: 250px; height: 190px; background: #123a4a; border: 2px solid #191919;
-              display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  /* grid */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding-top: 6px; }
-  .cell { display: flex; gap: 14px; padding: 17px 16px 17px 0; border-bottom: 1px solid #c9c2b2; }
-  .cell:nth-child(odd) { border-right: 1px solid #c9c2b2; padding-right: 16px; }
-  .cell:nth-child(even) { padding-left: 18px; }
-  .icon { width: 76px; height: 76px; flex-shrink: 0; display: flex; align-items: center;
-          justify-content: center; border: 2px solid #191919; }
-  .icon svg { width: 52px; height: 52px; }
-  .cell h2 { font-family: 'Noto Serif', serif; font-weight: 800; font-size: 22px; line-height: 1.15; }
-  .cell p { font-size: 15.5px; line-height: 1.4; margin-top: 5px; color: #333; }
-  .cell .kicker { font-size: 12px; margin-bottom: 5px; }
-  .c-red { background: #b91c1c; } .c-blue { background: #1d4ed8; } .c-teal { background: #0f766e; }
-  .c-amber { background: #b45309; } .c-green { background: #15803d; } .c-slate { background: #334155; }
-  /* numbers strip */
-  .numbers { display: flex; border-bottom: 1px solid #191919; padding: 20px 0; }
-  .numbers .stat { flex: 1; text-align: center; }
-  .numbers .stat + .stat { border-left: 1px solid #c9c2b2; }
-  .numbers .n { font-family: 'Noto Serif', serif; font-weight: 900; font-size: 36px; color: #b91c1c; line-height: 1; }
-  .numbers .l { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; margin-top: 6px; color: #444; }
-  /* footer */
-  .foot { display: flex; justify-content: space-between; padding-top: 18px;
-          font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #555; }
+  body { background: #efe9d8; }
+  .sheet {
+    width: 1024px;
+    height: 1024px;
+    margin: 0 auto;
+    padding: 30px 44px 26px;
+    background: #f8f3e6;
+    color: #1a1712;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+  }
+  .masthead {
+    text-align: center;
+    font-size: 60px;
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .masthead .ink { color: #191713; }
+  .masthead .crimson { color: #b3271e; }
+  .thick-rule {
+    border-top: 4px solid #191713;
+    margin: 12px 0 0;
+  }
+  .dateline {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0 10px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  .dateline .crimson { color: #b3271e; }
+  .hairline {
+    border-top: 1px solid #191713;
+  }
+  .lead {
+    display: flex;
+    gap: 26px;
+    padding: 18px 0 20px;
+  }
+  .lead-copy { width: 588px; flex: none; }
+  .kicker {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: #b3271e;
+  }
+  .lead-head {
+    margin: 8px 0 10px;
+    font-size: 54px;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .lede {
+    font-size: 19px;
+    line-height: 1.38;
+  }
+  .lead-art { width: 300px; flex: none; }
+  .lead-art svg { display: block; width: 300px; height: 196px; }
+  .stories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .story {
+    display: flex;
+    gap: 14px;
+    padding: 17px 0 16px;
+    border-bottom: 1px solid #d3c9b2;
+  }
+  .story:nth-child(odd) { border-right: 1px solid #d3c9b2; padding-right: 20px; }
+  .story:nth-child(even) { padding-left: 20px; }
+  .story:nth-child(n+5) { border-bottom: none; }
+  .tile { width: 62px; height: 62px; flex: none; }
+  .tile svg { display: block; width: 62px; height: 62px; }
+  .story .kicker { font-size: 12px; letter-spacing: 2px; }
+  .story-head {
+    margin: 3px 0 4px;
+    font-size: 21px;
+    line-height: 1.16;
+    font-weight: 700;
+  }
+  .story-body { font-size: 14.5px; line-height: 1.36; }
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 22px 0 20px;
+  }
+  .figure { text-align: center; }
+  .figure + .figure { border-left: 1px solid #d3c9b2; }
+  .figure-num {
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 700;
+    color: #b3271e;
+  }
+  .figure-cap {
+    margin-top: 7px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+  }
+  .colophon {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 11px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+  }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="mast">
-    <div class="name">THE WORLD <em>IN ONE DAY</em></div>
-  </div>
-  <div class="dateline">
-    <span>THURSDAY, 3 DECEMBER 2026</span>
-    <span class="right">THE DAY IN BRIEF</span>
-  </div>
+<div class="sheet">
+  <h1 class="masthead"><span class="ink">THE WORLD</span> <span class="crimson">IN ONE DAY</span></h1>
+  <div class="thick-rule"></div>
+  <div class="dateline"><span>THURSDAY, 3 DECEMBER 2026</span><span class="crimson">THE DAY IN BRIEF</span></div>
+  <div class="hairline"></div>
 
-  <div class="lead">
-    <div class="txt">
-      <div class="kicker">MIDDLE EAST &middot; STRAIT OF HORMUZ</div>
-      <h1>TANKER HITS MINE IN HORMUZ</h1>
-      <p>An oil tanker explodes and catches fire after hitting a sea mine while leaving the strait on an unauthorised route, Iran&rsquo;s Revolutionary Guards say. The vessel was under US air cover; its name is not given.</p>
+  <section class="lead">
+    <div class="lead-copy">
+      <p class="kicker">MIDDLE EAST &middot; STRAIT OF HORMUZ</p>
+      <h2 class="lead-head">TANKER HITS MINE IN HORMUZ</h2>
+      <p class="lede">An oil tanker blew up in flames after striking a mine as it left the strait off its approved course, Iran&rsquo;s Revolutionary Guards said. The ship was sailing under American air cover; its name has not been released.</p>
     </div>
-    <div class="art">
-      <svg viewBox="0 0 250 190" width="250" height="190">
-        <rect x="0" y="0" width="250" height="190" fill="#123a4a"/>
-        <rect x="0" y="128" width="250" height="62" fill="#0b2836"/>
-        <path d="M0 140 Q30 132 60 140 T120 140 T180 140 T250 140" fill="none" stroke="#1d5a73" stroke-width="3"/>
-        <path d="M0 158 Q30 150 60 158 T120 158 T180 158 T250 158" fill="none" stroke="#1d5a73" stroke-width="3"/>
-        <!-- explosion burst -->
-        <g fill="#f59e0b">
-          <path d="M125 18 L132 42 L156 30 L142 52 L168 52 L146 66 L162 84 L136 76 L132 100 L124 78 L102 90 L112 66 L86 62 L110 50 L98 30 L120 42 Z"/>
+    <div class="lead-art">
+      <svg viewBox="0 0 300 196" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="300" height="196" fill="#0e3a47"/>
+        <polygon fill="#f2b01e" points="184,64 163.9,72 167,93.4 150,80 133,93.4 136.1,72 116,64 136.1,56 133,34.6 150,48 167,34.6 163.9,56"/>
+        <circle cx="150" cy="64" r="9" fill="#fff8e0"/>
+        <polygon points="52,108 248,108 236,134 52,134" fill="#c0392b"/>
+        <rect x="196" y="84" width="36" height="24" fill="#f2ede0"/>
+        <rect x="212" y="74" width="10" height="10" fill="#e8e2d2"/>
+        <path d="M18,158 q14,-9 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0" fill="none" stroke="#6fa3b0" stroke-width="3"/>
+        <path d="M4,172 q14,-9 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0" fill="none" stroke="#6fa3b0" stroke-width="3"/>
+        <path d="M18,186 q14,-9 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0" fill="none" stroke="#6fa3b0" stroke-width="3"/>
+        <g stroke="#101010" stroke-width="2">
+          <line x1="42" y1="138" x2="42" y2="162"/>
+          <line x1="30" y1="150" x2="54" y2="150"/>
+          <line x1="34" y1="142" x2="50" y2="158"/>
+          <line x1="50" y1="142" x2="34" y2="158"/>
         </g>
-        <circle cx="125" cy="58" r="16" fill="#fbbf24"/>
-        <circle cx="125" cy="58" r="8" fill="#fff7ed"/>
-        <!-- tanker -->
-        <rect x="28" y="104" width="194" height="26" fill="#1f2937" stroke="#0b2836" stroke-width="2"/>
-        <rect x="28" y="96" width="194" height="10" fill="#b91c1c"/>
-        <rect x="168" y="74" width="34" height="24" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
-        <rect x="176" y="62" width="18" height="12" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
-        <rect x="182" y="52" width="6" height="10" fill="#1f2937"/>
-        <!-- mine -->
-        <g fill="#111827" stroke="#111827" stroke-width="2">
-          <circle cx="52" cy="152" r="12"/>
-          <line x1="52" y1="136" x2="52" y2="130"/><line x1="52" y1="168" x2="52" y2="174"/>
-          <line x1="36" y1="152" x2="30" y2="152"/><line x1="68" y1="152" x2="74" y2="152"/>
-          <line x1="41" y1="141" x2="37" y2="137"/><line x1="63" y1="141" x2="67" y2="137"/>
-          <line x1="41" y1="163" x2="37" y2="167"/><line x1="63" y1="163" x2="67" y2="167"/>
-        </g>
-        <path d="M200 150 q10 -8 20 0 t20 0" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+        <circle cx="42" cy="150" r="8" fill="#101010"/>
       </svg>
     </div>
-  </div>
+  </section>
+  <div class="hairline"></div>
 
-  <div class="grid">
-    <div class="cell">
-      <div class="icon c-red">
-        <svg viewBox="0 0 52 52"><path d="M26 4 L30 14 L40 12 L34 21 L44 26 L34 30 L38 40 L28 36 L26 46 L24 36 L14 40 L18 30 L8 26 L18 21 L12 12 L22 14 Z" fill="#fff"/></svg>
+  <section class="stories">
+    <article class="story">
+      <div class="tile">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#b3271e"/>
+          <polygon fill="#ffffff" points="32,12 37.6,26.2 52.6,27.6 41.4,37.8 44.9,52.4 32,45 19.1,52.4 22.6,37.8 11.4,27.6 26.4,26.2"/>
+        </svg>
       </div>
       <div>
-        <div class="kicker">UKRAINE</div>
-        <h2>Kyiv mall hit, four killed</h2>
-        <p>A Russian drone strikes the roof of a shopping centre in Obolon; Kyiv declares a day of mourning.</p>
+        <p class="kicker">UKRAINE</p>
+        <h3 class="story-head">Kyiv mall hit, four killed</h3>
+        <p class="story-body">A Russian drone hit the roof of a shopping centre in Obolon, and Kyiv has declared a day of mourning.</p>
       </div>
-    </div>
-    <div class="cell">
-      <div class="icon c-blue">
-        <svg viewBox="0 0 52 52"><path d="M26 4 L44 12 V26 C44 38 36 46 26 48 C16 46 8 38 8 26 V12 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M17 26 L24 33 L36 19" fill="none" stroke="#fff" stroke-width="3.5"/></svg>
-      </div>
-      <div>
-        <div class="kicker">ISRAEL</div>
-        <h2>Eisenkot&rsquo;s coalition bid revives</h2>
-        <p>The prime minister-elect is back on track to unseat Netanyahu as allies break ranks.</p>
-      </div>
-    </div>
-    <div class="cell">
-      <div class="icon c-teal">
-        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="4" fill="#fff"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="#fff" stroke-width="2.5" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="#fff" stroke-width="2.5" transform="rotate(120 26 26)"/></svg>
+    </article>
+    <article class="story">
+      <div class="tile">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#1d4fa1"/>
+          <path d="M32 10 L50 17 V32 C50 44 42 52 32 55 C22 52 14 44 14 32 V17 Z" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <polyline points="24,32 29,37 40,25" fill="none" stroke="#ffffff" stroke-width="3"/>
+        </svg>
       </div>
       <div>
-        <div class="kicker">EUROPE</div>
-        <h2>Denmark and France sign nuclear pact</h2>
-        <p>Frederiksen and Macron agree to cooperate on nuclear deterrence against Russian threats.</p>
+        <p class="kicker">ISRAEL</p>
+        <h3 class="story-head">Eisenkot&rsquo;s coalition bid revives</h3>
+        <p class="story-body">The prime minister-elect is back on course to unseat Netanyahu as allies break ranks.</p>
       </div>
-    </div>
-    <div class="cell">
-      <div class="icon c-amber">
-        <svg viewBox="0 0 52 52"><path d="M8 40 L20 28 L28 34 L44 14" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M36 14 H44 V22" fill="none" stroke="#fff" stroke-width="3.5"/></svg>
-      </div>
-      <div>
-        <div class="kicker">MARKETS</div>
-        <h2>Bitcoin hits a two-year low</h2>
-        <p>It falls as much as 14%, below $51,000, after a US warning on encryption.</p>
-      </div>
-    </div>
-    <div class="cell">
-      <div class="icon c-green">
-        <svg viewBox="0 0 52 52"><circle cx="26" cy="30" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M26 25 L28.5 29.5 L33.5 30 L29.8 33.5 L30.8 38.5 L26 36 L21.2 38.5 L22.2 33.5 L18.5 30 L23.5 29.5 Z" fill="#fff"/><path d="M18 16 L22 22 M34 16 L30 22" stroke="#fff" stroke-width="3"/></svg>
+    </article>
+    <article class="story">
+      <div class="tile">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#14707a"/>
+          <g fill="none" stroke="#ffffff" stroke-width="2.5">
+            <ellipse cx="32" cy="32" rx="20" ry="8"/>
+            <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(60 32 32)"/>
+            <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(120 32 32)"/>
+          </g>
+          <circle cx="32" cy="32" r="4" fill="#ffffff"/>
+        </svg>
       </div>
       <div>
-        <div class="kicker">NORWAY</div>
-        <h2>Nobel chief ousted in 125-year first</h2>
-        <p>Labour denies Frydnes a second term, days before the Peace Prize ceremony.</p>
+        <p class="kicker">EUROPE</p>
+        <h3 class="story-head">Denmark and France sign nuclear pact</h3>
+        <p class="story-body">Frederiksen and Macron agreed to work together on nuclear deterrence in the face of Russian threats.</p>
       </div>
-    </div>
-    <div class="cell">
-      <div class="icon c-slate">
-        <svg viewBox="0 0 52 52"><path d="M6 40 L20 14 L28 28 L34 18 L46 40 Z" fill="#fff"/><path d="M6 44 Q13 40 20 44 T34 44 T46 44" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+    </article>
+    <article class="story">
+      <div class="tile">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#b45a12"/>
+          <polyline points="14,46 26,34 34,40 50,20" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+          <polyline points="42,20 50,20 50,28" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+        </svg>
       </div>
       <div>
-        <div class="kicker">ASIA</div>
-        <h2>Nepal declares 3,915 missing dead</h2>
-        <p>Three months after August&rsquo;s glacial floods, the missing are formally declared dead.</p>
+        <p class="kicker">MARKETS</p>
+        <h3 class="story-head">Bitcoin hits a two-year low</h3>
+        <p class="story-body">It dropped as much as 14% to below $51,000 after a US warning on encryption.</p>
       </div>
-    </div>
-  </div>
+    </article>
+    <article class="story">
+      <div class="tile">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#1e7a34"/>
+          <circle cx="32" cy="26" r="13" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <polygon fill="#ffffff" points="32,20 33.8,24.4 38.5,24.6 34.9,27.6 36.2,32.2 32,29.6 27.8,32.2 29.1,27.6 25.5,24.6 30.2,24.4"/>
+          <polygon fill="#ffffff" points="25,37 21,53 29,48"/>
+          <polygon fill="#ffffff" points="39,37 43,53 35,48"/>
+        </svg>
+      </div>
+      <div>
+        <p class="kicker">NORWAY</p>
+        <h3 class="story-head">Nobel chief ousted in 125-year first</h3>
+        <p class="story-body">Labour refused Frydnes a second term, days before the Peace Prize ceremony.</p>
+      </div>
+    </article>
+    <article class="story">
+      <div class="tile">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" fill="#232c3d"/>
+          <polygon fill="#ffffff" points="10,48 24,26 34,42 40,32 54,48"/>
+          <path d="M12,52 q6,-4 12,0 t12,0 t12,0" fill="none" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <p class="kicker">ASIA</p>
+        <h3 class="story-head">Nepal declares 3,915 missing dead</h3>
+        <p class="story-body">Three months on from August&rsquo;s glacial floods, the missing have formally been declared dead.</p>
+      </div>
+    </article>
+  </section>
+  <div class="hairline"></div>
 
-  <div class="numbers">
-    <div class="stat"><div class="n">14%</div><div class="l">BITCOIN&rsquo;S ONE-DAY PLUNGE</div></div>
-    <div class="stat"><div class="n">3,915</div><div class="l">MISSING DECLARED DEAD IN NEPAL</div></div>
-    <div class="stat"><div class="n">125</div><div class="l">YEARS: FIRST NOBEL CHAIR OUSTER</div></div>
-  </div>
+  <section class="figures">
+    <div class="figure">
+      <p class="figure-num">14%</p>
+      <p class="figure-cap">BITCOIN&rsquo;S ONE-DAY PLUNGE</p>
+    </div>
+    <div class="figure">
+      <p class="figure-num">3,915</p>
+      <p class="figure-cap">MISSING DECLARED DEAD IN NEPAL</p>
+    </div>
+    <div class="figure">
+      <p class="figure-num">125</p>
+      <p class="figure-cap">YEARS: FIRST NOBEL CHAIR OUSTER</p>
+    </div>
+  </section>
+  <div class="hairline"></div>
 
-  <div class="foot">
+  <footer class="colophon">
     <span>3 DECEMBER 2026</span>
     <span>SEVEN STORIES &middot; FOUR REGIONS</span>
     <span>COMPILED FROM WIRE REPORTS</span>
-  </div>
+  </footer>
 </div>
 </body>
 </html>
